@@ -218,6 +218,17 @@ Treat these as ceilings rather than targets:
 If a file exceeds its ceiling, shorten the recording, reduce dimensions or
 frame rate, remove audio, and then adjust codec quality.
 
+## Add an app logo
+
+Set `logoUrl` on an app in `content/apps.json` to show a square mark beside its
+name. The image loads from that URL and sits on a dark tile, so white or
+light-coloured marks stay visible in both themes. If it fails to load, the card
+shows the name alone. For example, ReckonX uses its favicon:
+
+```json
+"logoUrl": "https://dev.reckonx.app/favicon.svg"
+```
+
 ## Use a target site's preview image
 
 App cards can use a remotely hosted Open Graph image without storing media in
@@ -234,7 +245,7 @@ falls back to a text card. Missing metadata does not invent a screenshot.
 For example, ReckonX can publish:
 
 ```html
-<meta property="og:image" content="https://reckonx.apps.mipestana.com/preview.png" />
+<meta property="og:image" content="https://dev.reckonx.app/preview.png" />
 ```
 
 The image must exist at that URL. A title or favicon alone cannot provide an app

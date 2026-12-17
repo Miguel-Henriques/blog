@@ -75,6 +75,34 @@ function RemotePreview({ url, name }: { url: string; name: string }) {
 	)
 }
 
+/** An app's mark on a dark tile, so white marks read in both themes. */
+export function AppLogo({
+	url,
+	className,
+}: {
+	url: string
+	className?: string
+}) {
+	const [failed, setFailed] = useState(false)
+	if (failed) return null
+	return (
+		<img
+			alt=""
+			className={cn(
+				'size-8 shrink-0 rounded-md bg-zinc-950 p-1 sm:size-9',
+				className,
+			)}
+			decoding="async"
+			height={36}
+			loading="lazy"
+			onError={() => setFailed(true)}
+			referrerPolicy="no-referrer"
+			src={url}
+			width={36}
+		/>
+	)
+}
+
 export const statusLabels = {
 	'in-development': 'In development',
 	'generally-available': 'Generally available',
@@ -127,7 +155,10 @@ export function AppCard({ app, embedded = false }: AppCardProps) {
 			) : null}
 			<div className="flex flex-1 flex-col p-4 sm:p-6">
 				<div className="flex items-start justify-between gap-4">
-					<h3 className="font-serif text-xl sm:text-2xl">{app.name}</h3>
+					<div className="flex min-w-0 items-center gap-3">
+						{app.logoUrl ? <AppLogo url={app.logoUrl} /> : null}
+						<h3 className="font-serif text-xl sm:text-2xl">{app.name}</h3>
+					</div>
 					<Badge
 						className={cn('rounded-[4px]', statusStyles[app.status])}
 						variant="outline"

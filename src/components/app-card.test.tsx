@@ -49,4 +49,23 @@ describe('app card', () => {
 		)
 		expect(screen.queryByRole('link', { name: 'Open' })).not.toBeInTheDocument()
 	})
+
+	it('shows a decorative logo beside the name when one is configured', () => {
+		const { container } = render(
+			<AppCard
+				app={{
+					name: 'Logo app',
+					description: 'Has a mark.',
+					status: 'in-development',
+					labels: [],
+					logoUrl: 'https://example.com/logo.svg',
+				}}
+			/>,
+		)
+		const logo = container.querySelector(
+			'img[src="https://example.com/logo.svg"]',
+		)
+		expect(logo).toHaveAttribute('alt', '')
+		expect(screen.getByRole('heading', { name: 'Logo app' })).toBeVisible()
+	})
 })

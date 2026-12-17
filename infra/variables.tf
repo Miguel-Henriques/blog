@@ -38,4 +38,9 @@ variable "project_name" {
     condition     = can(regex("^[a-z0-9-]+$", var.project_name))
     error_message = "Use lowercase letters, numbers, and hyphens only."
   }
+
+  validation {
+    condition     = length(var.project_name) <= 36
+    error_message = "Keep it to 36 characters or fewer so the S3 bucket prefix fits the 37-character limit."
+  }
 }

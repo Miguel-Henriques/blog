@@ -6,7 +6,7 @@ import {
 	LoaderCircle,
 } from 'lucide-react'
 import { useRef, useState } from 'react'
-import { statusLabels } from '@/components/app-card'
+import { AppLogo, statusLabels } from '@/components/app-card'
 import { apps } from '@/content/apps'
 import { cn } from '@/lib/utils'
 import { useEditorKeys, useWorkspace } from '@/workspace/workspace'
@@ -142,13 +142,20 @@ function ProjectRow({
 			role="option"
 			tabIndex={-1}
 		>
-			<Box
-				aria-hidden="true"
-				className={cn(
-					'size-3.5 shrink-0',
-					selected ? 'text-current' : 'text-syntax-variable',
-				)}
-			/>
+			{app.logoUrl ? (
+				<AppLogo
+					className="size-3.5 rounded-[3px] p-px sm:size-3.5"
+					url={app.logoUrl}
+				/>
+			) : (
+				<Box
+					aria-hidden="true"
+					className={cn(
+						'size-3.5 shrink-0',
+						selected ? 'text-current' : 'text-syntax-variable',
+					)}
+				/>
+			)}
 			<span className="truncate">{app.name}</span>
 		</div>
 	)
@@ -170,7 +177,15 @@ function ProjectDetails({ app }: { app: App }) {
 	return (
 		<article className="flex h-full flex-col gap-3 p-3.5">
 			<div className="flex items-start justify-between gap-3">
-				<h3 className="font-semibold text-syntax-variable">{app.name}</h3>
+				<div className="flex min-w-0 items-center gap-2">
+					{app.logoUrl ? (
+						<AppLogo
+							className="size-6 rounded-[4px] p-0.5 sm:size-6"
+							url={app.logoUrl}
+						/>
+					) : null}
+					<h3 className="font-semibold text-syntax-variable">{app.name}</h3>
+				</div>
 				<span
 					className="md-tag shrink-0"
 					data-tone={app.status === 'in-development' ? 'warning' : 'success'}

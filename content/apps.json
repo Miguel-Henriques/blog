@@ -3,7 +3,8 @@
 		"name": "ReckonX",
 		"description": "IFR flight planning. \n Route planning, navigation logs, fuel calculations, and mass and balance into one workspace.",
 		"status": "in-development",
-		"liveUrl": "https://reckonx.apps.mipestana.com/",
+		"liveUrl": "https://dev.reckonx.app/",
+		"logoUrl": "https://dev.reckonx.app/favicon.svg",
 		"labels": ["SaaS", "Web"]
 	},
 	{

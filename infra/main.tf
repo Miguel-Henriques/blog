@@ -1,11 +1,9 @@
-data "aws_caller_identity" "current" {}
-
 data "aws_cloudfront_cache_policy" "optimized" {
   name = "Managed-CachingOptimized"
 }
 
 resource "aws_s3_bucket" "site" {
-  bucket = "${var.project_name}-${data.aws_caller_identity.current.account_id}"
+  bucket_prefix = "${var.project_name}-"
 }
 
 resource "aws_s3_bucket_ownership_controls" "site" {

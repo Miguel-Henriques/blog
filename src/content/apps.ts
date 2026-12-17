@@ -18,6 +18,8 @@ export interface AppMedia {
 interface AppDetails {
 	description: string
 	liveUrl?: string
+	/** Square mark shown beside the name; drawn on a dark tile. */
+	logoUrl?: string
 	media?: AppMedia
 	name: string
 	previewUrl?: string
